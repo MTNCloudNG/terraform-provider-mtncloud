@@ -1,0 +1,124 @@
+---
+page_title: "mtncloud_instance Resource - terraform-provider-mtncloud"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# mtncloud_instance
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{tffile "examples/resources/mtncloud_instance/resource.tf"}}
+
+Several identical instances: use `count` or `for_each`, and leave `name` out so the naming template
+numbers them, or set it from the key.
+
+```terraform
+resource "mtncloud_instance" "worker" {
+  for_each = toset(["a", "b", "c"])
+
+  name             = "worker-${each.key}"
+  group            = "MTNNG_CLOUD_AZ_1"
+  project          = "web-prod"
+  image            = "MTN-U24.04LTS"
+  plan             = "G1S1"
+  root_volume_size = 20
+  networks         = [mtncloud_network.app.id]
+}
+```
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+Import is supported using the following syntax:
+
+{{codefile "shell" "examples/resources/mtncloud_instance/import.sh" }}
+
+Write the project's short name (`web-prod`) and the image as the console shows it, and the first
+plan after import is empty. `create_user` can't be read back and is taken as `true`.
+
+## Notes
+
+- **Waits until running.** A new instance is "provisioning" for a few minutes; create and update
+  wait until MTN Cloud reports it running (default timeout 30 minutes, see `timeouts`). An instance
+  that ends "failed" or "error" (then or later) is reported with MTN Cloud's reason, kept in state,
+  and replaced by the next apply. With `install_agent` on (the default), the VM is only "running"
+  once its agent reports in, so its primary network must be on an MTN Router with an external network:
+  on an isolated network it stays "provisioning" until the timeout. Expect 10 to 30 minutes.
+- **Restarts the VM:** changing `plan`, or a new `restart_trigger`. `status` and `public_ip` are
+  read again after any update.
+- **Power.** Set `power_state` to `running`, `stopped` or `suspended` to power the VM on, off or into
+  suspend in place; a VM changed in the console is put back by the next apply. Left out, power isn't
+  managed, and `power_state` shows the VM's state. A plan change starts a stopped VM, then it is put
+  back in the `power_state` you set. To reboot, change `restart_trigger` to any new value. A power
+  change the VM doesn't start within 2 minutes fails the apply (MTN Cloud accepts a suspend some VMs
+  don't support); use `stopped` for those.
+- **Changes in place:** `name`, `description`, `environment`, `labels`, `tags`, `security_groups`, `scale`,
+  `floating_ip_pool`, `power_state`, `restart_trigger`, `plan`, `scale_factor`, network cards and data
+  disks (below).
+- **Set at create:** `group`, `project`, `image`, `hostname`, `datastore`, `domain`, `env_vars`,
+  `install_agent`, `create_user`, `root_volume_size`, and the first network in `networks` (the primary
+  card). MTN Cloud can't change these, so a change is refused at plan time and nothing is deleted. To
+  start again with other values, remove the instance from the configuration (which deletes it) and add
+  a new one, or run `terraform apply -replace=<address>` with the values unchanged.
+- **Network cards and disks.** Add a network to `networks` and it gets a new card, in place, after the
+  existing ones. Remove any network but the first and its card goes, in place, and its address is
+  released. A network moved within the list loses its card and gets a new one at the end. On an
+  instance with several servers (`scale_factor` above 1), a change to `networks` is refused: bring `scale_factor` to 1 first.
+- **Data disks change in place, and none is deleted to make a change.** A `data_volume` block added
+  attaches a new disk; a larger `size` grows that disk with its data kept. A block removed **deletes
+  that disk with its data**: the plan warns which. A block with a `name` is the disk with that name;
+  one without is the disk at its position, so to remove a disk from the middle of the list, name the
+  disks. Every disk has a name: left out, a new one gets the next free `data-<n>`. Refused at plan
+  time, deleting nothing: a smaller size, a new datastore, a new name for a disk (MTN Cloud can't
+  rename one), and disks listed out of the order they were made. The root disk is
+  `root_volume_size` and is never removed.
+
+  ```terraform
+  networks = [mtncloud_network.app.id, mtncloud_network.backup.id] # eth0 stays; eth1 added in place
+
+  data_volume {
+    name = "data-1"
+    size = 80 # was 50: grown in place, data kept
+  }
+  data_volume {
+    name = "logs" # added in place; delete this block and the disk is deleted
+    size = 100
+  }
+  ```
+- **Set at create only:** `expire_days` and `shutdown_days`. Changing them later is refused at plan
+  time; extend or cancel an expiry in the console. `expire_date` and `shutdown_date` show the dates,
+  including ones a policy sets.
+- **Refused at plan time:** a new `root_volume_size` (MTN Cloud can't resize a root volume), a
+  Windows image with a root volume under 40 GB, and any name (plan, security group, datastore,
+  environment, domain) the project doesn't have; the error lists the valid ones.
+- **Default security group.** The project's default security group is always applied, as MTN
+  Cloud requires. It shows in `security_groups` only if you list it.
+- **Names.** With `name` set, an instance of that name already in the project is refused with its
+  ID, so you can import it instead. Left out, your tenant's naming template names the instance.
+- **Values known only at apply.** If `group`, `project` or `image` comes from a resource created in
+  the same apply, Terraform can't tell whether it changed, so the plan replaces the instance.
+- **`env_vars` are sensitive:** hidden in plan output, but stored in state like every attribute.
+- **Workflows and deployments** aren't managed by this resource yet. MTN's workflows are operations
+  you run on an existing instance from the console.
+- **Floating IP.** `floating_ip_pool` attaches a public address once the VM is running (never in the
+  create request), and the apply waits until the instance shows it in `public_ip`. If the attach
+  fails, or the address doesn't show before the timeout, that apply fails. At create, Terraform then
+  marks the instance tainted, so the next apply replaces it; run `terraform untaint` to keep the VM
+  and try the attach again. It needs the instance's network to be on an `mtncloud_router` with an
+  `external_network`; reference the router (for example in `depends_on`) so it exists first. The plan
+  checks this: a router on another external network, or no router at all, is a warning naming the pool
+  to use (the router may be made, or changed, in the same apply). If the address really can't come, the
+  apply fails once the VM is running.
+  Changing the pool releases the old address and attaches a new one, waiting for each. An address
+  released in the console is attached again by the next apply. A floating IP attached in the console,
+  with no `floating_ip_pool` set, shows in `public_ip` and is left alone; setting `floating_ip_pool`
+  later (or after an import) adopts that address without attaching another. If an attach was sent but
+  its address never showed before the timeout, it isn't sent again (that could attach a second
+  address); a warning says so on each plan until it appears. With `scale_factor` above 1, an attach is
+  sent for each VM, but the wait and the drift check look at the instance as a whole, so check each
+  VM's address in the console.

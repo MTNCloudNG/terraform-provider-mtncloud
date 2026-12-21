@@ -1,0 +1,31 @@
+---
+page_title: "mtncloud_security_group_rule Resource - terraform-provider-mtncloud"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# mtncloud_security_group_rule
+
+{{ .Description | trimspace }}
+
+~> **Prefer the console for security groups.** MTN recommends creating and managing security groups
+and their rules through the **Security Groups** item in the console's service catalog: it creates and
+deletes groups, and lists, adds and removes their rules. Use the catalog item for this rather than
+this resource. Instances and orders always get the project's `default` group.
+
+-> Provider versions before 0.12.1 saved new security groups as disabled, which is why they didn't
+work as expected. From 0.12.1 groups are created enabled, and the next `terraform apply` enables
+groups made earlier (see `active` on `mtncloud_security_group`).
+
+## Example Usage
+
+{{tffile "examples/resources/mtncloud_security_group_rule/resource.tf"}}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+Import is supported using the following syntax:
+
+{{codefile "shell" "examples/resources/mtncloud_security_group_rule/import.sh" }}

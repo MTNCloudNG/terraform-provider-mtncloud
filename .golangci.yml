@@ -1,0 +1,40 @@
+# golangci-lint v2. New code is held to every linter below with no exclusions.
+# internal/legacy (the upstream SDKv2 code) has a documented debt baseline, see
+# dev-docs/backlog.md "Legacy lint debt". The baseline only shrinks: code migrated out of
+# internal/legacy, or rewritten inside it, must pass with no exclusion.
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - errorlint
+    - misspell
+    - nilerr
+    - unconvert
+    - usestdlibvars
+  settings:
+    misspell:
+      locale: US
+  exclusions:
+    generated: strict
+    # No exclusions: the legacy d.Set debt was paid on 2026-10-31 (setAttr in internal/legacy).
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+    goimports:
+      local-prefixes:
+        - github.com/mtn/terraform-provider-mtncloud
+  exclusions:
+    paths:
+      # The external SDK's own source, vendored with a security patch (D-050). Kept identical to
+      # its release, unformatted as upstream ships it, so a diff against the tag audits it.
+      - third_party/sdk

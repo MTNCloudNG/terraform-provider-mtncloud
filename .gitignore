@@ -1,0 +1,48 @@
+# --- Secrets and Terraform state: never commit ---
+*.tfvars
+!*.tfvars.example
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+.terraform/
+.terraform.lock.hcl
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.env
+.env.*
+*.pem
+*.key
+
+# --- Build output ---
+/bin/
+/dist/
+terraform-provider-mtncloud
+terraform-provider-mtncloud.exe
+*.test
+*.out
+coverage.*
+
+# --- Tooling ---
+graphify-out/
+.claude/settings.local.json
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# CLI payload captures (real tenant data)
+.captures/
+
+# --- Owner-only working documents ---
+/private/
+
+# AI assistant files: kept locally, not in the repository
+CLAUDE.md
+.claude/

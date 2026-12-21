@@ -1,0 +1,82 @@
+{
+ "clusters": [
+  {
+   "id": 101,
+   "name": "alpha",
+   "description": "description-101",
+   "type": {
+    "name": "Kubernetes Cluster"
+   },
+   "layout": {
+    "name": "layout-101"
+   },
+   "site": {
+    "name": "group-101"
+   },
+   "zone": {
+    "name": "cloud-101"
+   },
+   "status": "status-101"
+  },
+  {
+   "id": 102,
+   "name": "beta",
+   "description": "description-102",
+   "type": {
+    "name": "Kubernetes Cluster"
+   },
+   "layout": {
+    "name": "layout-102"
+   },
+   "site": {
+    "name": "group-102"
+   },
+   "zone": {
+    "name": "cloud-102"
+   },
+   "status": "status-102"
+  },
+  {
+   "id": 103,
+   "name": "beta",
+   "description": "description-103",
+   "type": {
+    "name": "Kubernetes Cluster"
+   },
+   "layout": {
+    "name": "layout-103"
+   },
+   "site": {
+    "name": "group-103"
+   },
+   "zone": {
+    "name": "cloud-103"
+   },
+   "status": "status-103"
+  },
+  {
+   "id": 104,
+   "name": "alpha",
+   "description": "description-104",
+   "type": {
+    "name": "Docker Cluster"
+   },
+   "layout": {
+    "name": "MTN Docker Cluster"
+   },
+   "site": {
+    "name": "group-104"
+   },
+   "zone": {
+    "name": "cloud-104"
+   },
+   "status": "ok"
+  }
+ ],
+ "meta": {
+  "offset": 0,
+  "max": 200,
+  "size": 4,
+  "total": 4
+ }
+}

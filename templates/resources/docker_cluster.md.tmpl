@@ -1,0 +1,51 @@
+---
+page_title: "mtncloud_docker_cluster Resource - terraform-provider-mtncloud"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# mtncloud_docker_cluster
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{tffile "examples/resources/mtncloud_docker_cluster/resource.tf"}}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+Import is supported using the following syntax:
+
+{{codefile "shell" "examples/resources/mtncloud_docker_cluster/import.sh" }}
+
+MTN Cloud doesn't report what the hosts were built with (plan, disks, networks), so after an import
+those come from your configuration. A Kubernetes cluster can't be imported here: use
+`mtncloud_managed_kubernetes_cluster`.
+
+## Notes
+
+- **Hosts.** Every host is built from `host`: a fixed 100 GB root disk, at least one data disk (the first is the
+  host's Docker data disk) and at least one network. `disk_datastore` names a datastore of the project for the
+  host's disks, and a data disk's own `datastore` overrides it; left out, the project's default, `__DEFAULT__`. `host_count` is 3 if left out. Your user
+  is created on every host. Hosts get no public IP. The project's default security group is always applied, with
+  any groups you list.
+- **In place:** `name`, `description`, `labels` and `host_count` (hosts are added with the `host` settings, and
+  removed newest first). Everything else builds a new cluster.
+- **Names are checked when you plan:** project, plan, networks, security groups, datastores, domain and workflow. An unknown name lists the valid ones.
+- **Built only when healthy.** An apply that creates or scales the cluster ends only when the cluster is `ok` and
+  every host is ready. If the cluster or a host fails, the apply fails with MTN Cloud's message and names the failed
+  hosts. A create that fails, or isn't healthy when its wait ends, is kept in state and marked tainted: the next
+  apply replaces it, and a destroy deletes it. With `host_count` set in your configuration, a host that has failed isn't counted once the
+  cluster settles: the next plan shows the cluster short, and its apply removes the failed host and builds a new one.
+- **Changes need a healthy cluster.** While `status` isn't `ok` (still building, failed, or warning), the plan
+  warns about an in-place change and its apply fails, changing nothing. A destroy works in any state, whatever
+  the configuration says, and
+  `terraform apply -replace` (with no other change) rebuilds the cluster. A cluster that settles in `warning` is
+  never healthy: its create fails when the wait ends, whatever the timeout.
+- **Timeouts.** Create waits up to 90 minutes, updates and destroy up to 45 (see `timeouts`). If MTN Cloud is only
+  slow, raise `timeouts.create` rather than letting the cluster be replaced.
+- **Destroy** force-deletes the cluster with its infrastructure and associated instances (volumes too), in any
+  state, including one still building.

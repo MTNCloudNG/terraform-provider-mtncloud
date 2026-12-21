@@ -1,0 +1,217 @@
+{
+ "layouts": [
+  {
+   "id": 315,
+   "code": "8b84f285-45f9-408a-8266-7d07b1431794",
+   "name": "MTN Kubernetes Single-Master",
+   "groupType": {
+    "code": "kubernetes-cluster"
+   },
+   "provisionType": {
+    "id": 33,
+    "name": "Cloud",
+    "code": "openstack"
+   },
+   "optionTypes": [
+    {
+     "id": 3228,
+     "fieldName": "k8s_version",
+     "type": "select",
+     "defaultValue": "1.35.3",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3229,
+     "fieldName": "podCidr",
+     "type": "text",
+     "defaultValue": "10.244.0.0/16",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3230,
+     "fieldName": "serviceCidr",
+     "type": "text",
+     "defaultValue": "10.96.0.0/12",
+     "fieldContext": "config.customOptions"
+    }
+   ],
+   "computeServers": [
+    {
+     "nodeType": "master",
+     "nodeCount": 1,
+     "dynamicCount": false,
+     "computeServerType": {
+      "id": 136
+     }
+    },
+    {
+     "nodeType": "worker",
+     "nodeCount": 3,
+     "dynamicCount": true,
+     "computeServerType": {
+      "id": 137
+     }
+    }
+   ]
+  },
+  {
+   "id": 313,
+   "code": "0f0e59cc-3f26-4017-9584-acc8b197c24e",
+   "name": "MTN Kubernetes HA (3)",
+   "groupType": {
+    "code": "kubernetes-cluster"
+   },
+   "provisionType": {
+    "id": 33,
+    "name": "Cloud",
+    "code": "openstack"
+   },
+   "optionTypes": [
+    {
+     "id": 3228,
+     "fieldName": "k8s_version",
+     "type": "select",
+     "defaultValue": "1.35.3",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3229,
+     "fieldName": "podCidr",
+     "type": "text",
+     "defaultValue": "10.244.0.0/16",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3230,
+     "fieldName": "serviceCidr",
+     "type": "text",
+     "defaultValue": "10.96.0.0/12",
+     "fieldContext": "config.customOptions"
+    }
+   ],
+   "computeServers": [
+    {
+     "nodeType": "master",
+     "nodeCount": 1,
+     "dynamicCount": false,
+     "computeServerType": {
+      "id": 136
+     }
+    },
+    {
+     "nodeType": "master",
+     "nodeCount": 1,
+     "dynamicCount": false,
+     "computeServerType": {
+      "id": 136
+     }
+    },
+    {
+     "nodeType": "worker",
+     "nodeCount": 3,
+     "dynamicCount": true,
+     "computeServerType": {
+      "id": 137
+     }
+    },
+    {
+     "nodeType": "master",
+     "nodeCount": 1,
+     "dynamicCount": false,
+     "computeServerType": {
+      "id": 136
+     }
+    }
+   ]
+  },
+  {
+   "id": 311,
+   "code": "254b4278-d04f-4341-b53b-c3e1a04c652a",
+   "name": "MTN Docker Cluster",
+   "groupType": {
+    "code": "docker-cluster"
+   },
+   "provisionType": {
+    "id": 33,
+    "name": "Cloud",
+    "code": "openstack"
+   },
+   "optionTypes": [],
+   "computeServers": [
+    {
+     "nodeType": "worker",
+     "nodeCount": 1,
+     "dynamicCount": true,
+     "computeServerType": {
+      "id": 135
+     }
+    }
+   ]
+  },
+  {
+   "id": 329,
+   "name": "HKS Kubernetes 1.35 Cluster on Ubuntu 24.04",
+   "groupType": {
+    "code": "kubernetes-cluster"
+   },
+   "provisionType": {
+    "id": 33,
+    "name": "Cloud",
+    "code": "openstack"
+   },
+   "optionTypes": [
+    {
+     "id": 3228,
+     "fieldName": "k8s_version",
+     "type": "select",
+     "defaultValue": "1.35.3",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3229,
+     "fieldName": "podCidr",
+     "type": "text",
+     "defaultValue": "10.244.0.0/16",
+     "fieldContext": "config.customOptions"
+    },
+    {
+     "id": 3230,
+     "fieldName": "serviceCidr",
+     "type": "text",
+     "defaultValue": "10.96.0.0/12",
+     "fieldContext": "config.customOptions"
+    }
+   ],
+   "computeServers": [
+    {
+     "nodeType": "master",
+     "nodeCount": 1
+    },
+    {
+     "nodeType": "worker",
+     "nodeCount": 3
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "name": "MTN-K8S One Master on Ubuntu 22.04",
+   "groupType": {
+    "code": "gke-cluster"
+   },
+   "provisionType": {
+    "id": 33,
+    "name": "Cloud",
+    "code": "openstack"
+   },
+   "optionTypes": [],
+   "computeServers": []
+  }
+ ],
+ "meta": {
+  "offset": 0,
+  "max": 25,
+  "size": 5,
+  "total": 5
+ }
+}
