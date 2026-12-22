@@ -4,6 +4,15 @@ Each entry records what was decided, why, and what it rules out. Change a decisi
 entry that supersedes it, never by editing history.
 
 
+## D-051 Registry address `mtncloudng/mtncloud` (owner, 2026-12-22; supersedes D-041)
+The official repository is `github.com/MTNCloudNG/terraform-provider-mtncloud`, so the registry
+namespace is `mtncloudng`. From 0.13.0, `main.go` serves `registry.terraform.io/mtncloudng/mtncloud`, and
+the docs and examples use it. Releases are signed with an MTN team GPG key (RSA 4096, fingerprint
+`6F8C23EAAB03EF19AB960420CAD2BDC6E674C6B3`, expires 2027-12-22, which the owner accepted); the key is
+registered under the `mtncloudng` namespace, and the repo secrets are `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`.
+`jose-henry/mtncloud` keeps 0.5.0–0.12.2 and gets no new versions. Users move with
+`terraform state replace-provider`. The Go module path is unchanged.
+
 ## D-050 Credentials only over https; the SDK is patched in third_party/sdk (security review, 2026-12-16)
 The Terraform go-live security review (MTN Cloud security, 2026-12-16) drove v0.12.1 against a fake
 console: an `http://` url (T3) and an https answer redirecting to http on the same host (T4a) both sent
@@ -675,7 +684,7 @@ console link. Supersedes B-034 #10's name-matching approach, and the backlog not
 PfSense and WireGuard use the name sent": they do, but only because a name was sent that the console
 never sends.
 
-## D-041 Registry address back to `jose-henry/mtncloud` (owner, 2026-11-01)
+## D-041 Registry address back to `jose-henry/mtncloud` (owner, 2026-11-01) (superseded by D-051)
 Supersedes D-037. The registry never published 0.8.0 or 0.9.0 from the `mtncloud-mcs` organisation:
 its listing is `jose-henry/mtncloud`, tied to `github.com/Jose-henry/terraform-provider-mtncloud`, and
 nothing was listed under `mtncloud-mcs`, so `source = "mtncloud-mcs/mtncloud"` didn't resolve. The

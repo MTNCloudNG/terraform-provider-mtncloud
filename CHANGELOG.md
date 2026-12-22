@@ -2,6 +2,10 @@
 
 All notable changes to this provider. Format: [Keep a Changelog](https://keepachangelog.com), versions: SemVer.
 
+## 0.13.0 (2026-12-22)
+
+- **Changed: the provider address is now `mtncloudng/mtncloud`**, published from MTN Cloud's GitHub organisation (`MTNCloudNG/terraform-provider-mtncloud`). Versions up to 0.12.2 stay available as `jose-henry/mtncloud`, which gets no new versions. To move: change `source` to `"mtncloudng/mtncloud"`, run `terraform init -upgrade`, then `terraform state replace-provider jose-henry/mtncloud mtncloudng/mtncloud`. The next plan shows no changes; nothing in the cloud changes. The code is the same as 0.12.2.
+
 ## 0.12.2 (2026-12-21)
 
 Security release, from MTN Cloud's Terraform go-live security review (2026-12-16). Upgrade from every earlier version.

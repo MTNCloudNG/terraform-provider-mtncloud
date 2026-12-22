@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     mtncloud = {
-      source  = "jose-henry/mtncloud"
-      version = "~> 0.12.2" # 0.12.2 refuses http:// and unsafe redirects
+      source  = "mtncloudng/mtncloud"
+      version = "~> 0.13.0"
     }
   }
 }
