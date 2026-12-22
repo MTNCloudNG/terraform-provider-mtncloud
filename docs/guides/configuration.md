@@ -31,7 +31,7 @@ terraform {
   required_version = ">= 1.5"
   required_providers {
     mtncloud = {
-      source = "jose-henry/mtncloud"
+      source = "mtncloudng/mtncloud"
     }
   }
 }
@@ -40,6 +40,19 @@ terraform {
 Terraform 1.5 or later works, as does OpenTofu. **Terraform 1.11 or later** is needed for the
 resources that take a secret as a *write-only* argument (database passwords, keys and so on, see
 [section 8](#8-secrets-and-write-only-arguments)).
+
+**Moving from `jose-henry/mtncloud`.** Versions up to 0.12.2 were published as `jose-henry/mtncloud`;
+from 0.13.0 the provider is `mtncloudng/mtncloud`. To move a configuration, change `source` to
+`"mtncloudng/mtncloud"`, then run:
+
+```shell
+terraform init -upgrade
+terraform state replace-provider jose-henry/mtncloud mtncloudng/mtncloud
+terraform plan
+```
+
+The plan should print `No changes.` Nothing in the cloud changes; only the provider name recorded in
+the state does. Do this once per state (each workspace has its own).
 
 ## 2. The console address
 

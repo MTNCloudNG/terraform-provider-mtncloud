@@ -3,7 +3,7 @@
 Manage [MTN Cloud](https://console.cloud.mtn.ng) with Terraform: projects, MTN Networks and Routers,
 security groups, instances, clusters, catalog services, Cypher secrets, automation, and users.
 
-> Status: **pre-release** (0.10.x). Projects, networks, routers, instances, catalog services, shares,
+> Status: **pre-release** (0.13.x). Projects, networks, routers, instances, catalog services, shares,
 > MOS, apps, load balancers, workflows, deployments and Docker clusters are built and tested live in a
 > test tenant (latest pass 2026-11-03). Kubernetes clusters are built, but a healthy build waits on MTN
 > Cloud; see `dev-docs/status.md`. Test before you rely on it.
@@ -14,8 +14,8 @@ security groups, instances, clusters, catalog services, Cypher secrets, automati
 terraform {
   required_providers {
     mtncloud = {
-      source  = "jose-henry/mtncloud"
-      version = "~> 0.12.2"
+      source  = "mtncloudng/mtncloud"
+      version = "~> 0.13.0"
     }
   }
 }
@@ -25,6 +25,11 @@ provider "mtncloud" {
   access_token = var.mtncloud_access_token # or MTNCLOUD_API_TOKEN
 }
 ```
+
+**Coming from `jose-henry/mtncloud`** (versions up to 0.12.2)? Change `source` to
+`"mtncloudng/mtncloud"`, run `terraform init -upgrade`, then
+`terraform state replace-provider jose-henry/mtncloud mtncloudng/mtncloud`. The next `terraform plan`
+shows no changes.
 
 Credentials can come from environment variables instead: `MTNCLOUD_API_URL`, `MTNCLOUD_API_TOKEN`,
 or `MTNCLOUD_API_USERNAME` + `MTNCLOUD_API_PASSWORD` + `MTNCLOUD_API_TENANT`. Never commit a
@@ -49,7 +54,7 @@ To try a local build, point Terraform at it with a `dev_overrides` block in `~/.
 ```hcl
 provider_installation {
   dev_overrides {
-    "jose-henry/mtncloud" = "/path/to/MTN-TERRAFORM-PROVIDER/bin"
+    "mtncloudng/mtncloud" = "/path/to/MTN-TERRAFORM-PROVIDER/bin"
   }
   direct {}
 }
